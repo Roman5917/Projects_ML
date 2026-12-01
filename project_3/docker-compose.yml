@@ -1,0 +1,19 @@
+name: energolab
+
+services:
+  app:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${ENERGOLAB_PORT:-8081}:8501"
+    volumes:
+      - energy_models:/app/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  energy_models:

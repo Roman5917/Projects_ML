@@ -1,0 +1,6 @@
+.dev-deps/
+.venv/
+__pycache__/
+models/
+.env
+.qa/
